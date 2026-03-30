@@ -1,0 +1,246 @@
+{
+  "input": {
+    "workflow": {
+      "84": {
+        "inputs": {
+          "filename": "nsfw_wan_umt5-xxl_fp8_scaled.safetensors"
+        },
+        "class_type": "CLIPLoader",
+        "_meta": {
+          "title": "CLIPLoader"
+        }
+      },
+      "85": {
+        "inputs": {
+          "text": "disable",
+          "model": [
+            "103",
+            0
+          ],
+          "positive": [
+            "98",
+            0
+          ],
+          "negative": [
+            "98",
+            1
+          ],
+          "latent_image": [
+            "86",
+            0
+          ]
+        },
+        "class_type": "KSamplerAdvanced",
+        "_meta": {
+          "title": "KSamplerAdvanced"
+        }
+      },
+      "86": {
+        "inputs": {
+          "text": "enable",
+          "model": [
+            "104",
+            0
+          ],
+          "positive": [
+            "98",
+            0
+          ],
+          "negative": [
+            "98",
+            1
+          ],
+          "latent_image": [
+            "98",
+            2
+          ]
+        },
+        "class_type": "KSamplerAdvanced",
+        "_meta": {
+          "title": "KSamplerAdvanced"
+        }
+      },
+      "87": {
+        "inputs": {
+          "samples": [
+            "85",
+            0
+          ],
+          "vae": [
+            "90",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "89": {
+        "inputs": {
+          "text": "blurry, low resolution, pixelated, grainy, noisy, compression artifacts, jpeg artifacts,\nwatermark, logo, text, subtitles, signature, overlay,\n\nbad anatomy, deformed body, distorted proportions, mutated limbs, extra limbs, missing limbs,\nfused fingers, broken hands, bad hands, bad feet, long neck, twisted body,\nasymmetrical face, distorted face, warped features, inconsistent face, duplicate face,\n\nflicker, flickering, frame inconsistency, temporal inconsistency, jitter, shaking,\nframe skipping, stuttering, choppy motion, ghosting, double image, motion artifacts,\n\noverexposed, underexposed, harsh lighting, flat lighting, inconsistent lighting,\ncolor banding, oversaturated, washed out colors, poor contrast,\n\nbackground clutter, messy background, unrealistic shadows, incorrect perspective,\nfloating objects, disconnected elements, bad depth, bad composition,\n\nlow detail, soft focus, lack of sharpness, over sharpened edges, aliasing,\n\ncartoon, anime, cgi, 3d render, plastic skin, fake textures, unrealistic materials",
+          "clip": [
+            "84",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Negative Prompt)"
+        }
+      },
+      "90": {
+        "inputs": {
+          "filename": "wan_2.1_vae.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAELoader"
+        }
+      },
+      "93": {
+        "inputs": {
+          "text": "{{input.prompt}}",
+          "clip": [
+            "84",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Positive Prompt)"
+        }
+      },
+      "94": {
+        "inputs": {
+          "value": 16,
+          "images": [
+            "87",
+            0
+          ]
+        },
+        "class_type": "CreateVideo",
+        "_meta": {
+          "title": "CreateVideo"
+        }
+      },
+      "97": {
+        "inputs": {
+          "image": "{{input.image}}"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "98": {
+        "inputs": {
+          "value": 320,
+          "positive": [
+            "93",
+            0
+          ],
+          "negative": [
+            "89",
+            0
+          ],
+          "vae": [
+            "90",
+            0
+          ],
+          "start_image": [
+            "97",
+            0
+          ]
+        },
+        "class_type": "WanImageToVideo",
+        "_meta": {
+          "title": "WanImageToVideo"
+        }
+      },
+      "101": {
+        "inputs": {
+          "filename": "DR34ML4Y_I2V_14B_HIGH.safetensors",
+          "model": [
+            "117",
+            0
+          ]
+        },
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+          "title": "LoraLoaderModelOnly"
+        }
+      },
+      "102": {
+        "inputs": {
+          "filename": "DR34ML4Y_I2V_14B_LOW.safetensors",
+          "model": [
+            "118",
+            0
+          ]
+        },
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+          "title": "LoraLoaderModelOnly"
+        }
+      },
+      "103": {
+        "inputs": {
+          "value": 4.5,
+          "model": [
+            "102",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingSD3",
+        "_meta": {
+          "title": "ModelSamplingSD3"
+        }
+      },
+      "104": {
+        "inputs": {
+          "value": 4.5,
+          "model": [
+            "101",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingSD3",
+        "_meta": {
+          "title": "ModelSamplingSD3"
+        }
+      },
+      "108": {
+        "inputs": {
+          "filename": "video/ComfyUI",
+          "video": [
+            "94",
+            0
+          ]
+        },
+        "class_type": "SaveVideo",
+        "_meta": {
+          "title": "SaveVideo"
+        }
+      },
+      "117": {
+        "inputs": {
+          "filename": "wan22EnhancedNSFWSVICamera_nsfwV2Q8High.gguf"
+        },
+        "class_type": "UnetLoaderGGUF",
+        "_meta": {
+          "title": "UnetLoaderGGUF"
+        }
+      },
+      "118": {
+        "inputs": {
+          "filename": "wan22EnhancedNSFWSVICamera_nsfwV2Q8Low.gguf"
+        },
+        "class_type": "UnetLoaderGGUF",
+        "_meta": {
+          "title": "UnetLoaderGGUF"
+        }
+      }
+    }
+  }
+}
